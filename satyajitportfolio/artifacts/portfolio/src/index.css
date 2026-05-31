@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ── Light mode ── */
+:root {
+  --background: 220 20% 97%;
+  --foreground: 224 15% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 15% 8%;
+  --card-border: 220 13% 91%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 15% 8%;
+  --popover-border: 220 13% 91%;
+  --primary: 243 75% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 93%;
+  --secondary-foreground: 224 15% 8%;
+  --muted: 220 14% 93%;
+  --muted-foreground: 220 9% 44%;
+  --accent: 243 75% 58%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 87%;
+  --input: 220 13% 87%;
+  --ring: 243 75% 58%;
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.75rem;
+}
+
+/* ── Dark mode — rich, deep, cinematic ── */
+.dark {
+  /* True near-black with a cool blue-navy tint — not pure black, not grey */
+  --background: 222 47% 5%;
+  --foreground: 0 0% 98%;
+
+  /* Cards sit 1-2% lighter than background — glass-like depth layers */
+  --card: 222 40% 7%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 222 35% 12%;
+
+  --popover: 222 40% 7%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 222 35% 12%;
+
+  /* Vivid indigo-violet primary — visible, saturated, electric */
+  --primary: 239 84% 68%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Subtle tinted secondary surfaces */
+  --secondary: 222 38% 10%;
+  --secondary-foreground: 0 0% 96%;
+
+  /* Muted — clear contrast against dark bg */
+  --muted: 222 38% 10%;
+  --muted-foreground: 215 20% 62%;
+
+  --accent: 239 84% 68%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 222 35% 13%;
+  --input: 222 35% 11%;
+  --ring: 239 84% 68%;
+}
+
+/* ── Base ── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    cursor: none;
+  }
+  a, button, input, textarea, select, [role="button"] {
+    cursor: none;
+  }
+}
+
+/* ── Glass card — adapts to light / dark ── */
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Light mode glass is white/subtle */
+:root:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.glass:hover {
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 45%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Section label ── */
+.section-label {
+  @apply text-xs font-mono font-bold tracking-[0.25em] uppercase text-primary;
+}
+
+/* ── Glow ── */
+.glow-sm {
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.3);
+}
+.glow-md {
+  box-shadow: 0 0 48px rgba(99, 102, 241, 0.35);
+}
+
+/* ── Hero grid background ── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+:root:not(.dark) .bg-grid {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ── Skill tag ── */
+.skill-tag {
+  @apply px-3 py-1.5 text-sm font-medium rounded-lg border transition-all duration-200;
+  @apply bg-secondary/60 border-border/80 text-foreground/75;
+  @apply hover:border-primary/50 hover:text-primary hover:bg-primary/8;
+}
+
+/* ── Typing cursor blink ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* ── Scroll cue animation ── */
+@keyframes scrollDown {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 0.2; }
+}
+.scroll-indicator { animation: scrollDown 2s ease-in-out infinite; }
+
+/* ── Number badge ── */
+.num-badge {
+  @apply text-xs font-mono font-bold text-primary/50 w-7 h-7 rounded-full border border-primary/20 flex items-center justify-center shrink-0;
+}
+
+/* ── Dark mode section alternating tints ── */
+.dark section:nth-child(even) {
+  background: linear-gradient(180deg, hsl(222 38% 10% / 0.4) 0%, transparent 100%);
+}
+
+/* ── Noise overlay for depth on dark ── */
+.dark body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ── Dark card inset shadow ── */
+.dark .glass {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 4px 24px rgba(0,0,0,0.35);
+}
